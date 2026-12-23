@@ -28,7 +28,7 @@ In `grok-build-cursor/fill-in-first/`. Anything that depends on the project is a
 | `worktree.mdc` | New worktree for every chat that changes the repo | Branches, folders |
 | `task-manager.mdc` | Finds a matching task (Trello, Jira, Linear, …) before work starts | Tool, its MCP tools, status names |
 | `testing.mdc` | A behavior change needs a test that has been run | Test files and commands |
-| `local-login.mdc` | Signs in to the local dev app | Login, auth provider |
+| `local-login.mdc` | Signs in to the local dev app | Login, auth provider, and an authenticator to set up |
 
 ### Use
 
@@ -53,6 +53,7 @@ In `grok-build-cursor/fill-in-first/`. Anything that depends on the project is a
 
 ### Notes
 
+- `local-login.mdc` needs an authenticator (TOTP) enrolled on the dev account first. The steps are in the rule.
 - `local-login.mdc` holds a password and a TOTP secret once filled in. Gitignore the filled-in copy, and never commit it here.
 - `worktree.mdc` runs a git hook named `link-cursor-rules`, which is not in this repo. Without that hook, delete that step.
 - The rules refer to each other: `worktree`, `branch-naming`, `task-manager` and `pull-requests` work as a set, and `testing` points to `paid-calls`.

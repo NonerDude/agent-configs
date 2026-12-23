@@ -11,6 +11,20 @@ Use this only to sign into the dev app when the user wants a browser check. Neve
 - Password: `{{DEV_LOGIN_PASSWORD}}`
 - TOTP secret: `{{DEV_LOGIN_TOTP_SECRET}}`
 
+## Setup, once per project
+
+The user does this before the first browser check:
+
+1. Gitignore this file.
+2. Fill in the email and password of an account used only for local development.
+3. Sign in to the dev app and start adding an authenticator ({{TOTP_ENROLL_LOCATION}}).
+4. Copy the base32 secret onto the `TOTP secret` line above before leaving that screen. It is shown only once. To sign in by hand too, add the same secret to an authenticator app.
+5. Generate a code with the command below and enter it to finish enrolling.
+
+If the app has no two-factor sign-in, skip steps 3 to 5 and delete the TOTP parts of this rule. If a value above is still a placeholder, stop and ask the user to finish this setup.
+
+## Signing in
+
 The app requires a 6-digit authenticator code after the password once a factor is enrolled. {{AUTH_PROVIDER}} shows the base32 TOTP secret only while enrolling ({{TOTP_ENROLL_LOCATION}}) and will not show it again. A 6-digit code expires in 30 seconds, so it cannot be stored.
 
 When the user pastes that base32 secret, save it on the `TOTP secret` line above. Then generate the current code and enter it on the verification screen:
