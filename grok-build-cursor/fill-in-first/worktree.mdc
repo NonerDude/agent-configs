@@ -1,5 +1,5 @@
 ---
-description: Start a worktree from latest origin/{{BASE_BRANCH}} when the chat will change the repo; skip for read-only questions
+description: Start a worktree from latest origin/{{BASE_BRANCH}} (origin/{{PRODUCTION_BRANCH}} for an explicit hotfix) when the chat will change the repo; skip for read-only questions
 alwaysApply: true
 ---
 
@@ -16,7 +16,7 @@ Skip them when this checkout is already a linked worktree. Stay in it. A linked 
 Otherwise, at the start of every new chat, do these four steps before anything else:
 
 1. Create a new worktree with `git worktree add` at `{{WORKTREES_DIR}}/<prefix>-<short-slug>`.
-2. Pull the latest remote `{{BASE_BRANCH}}` and base that worktree on it.
+2. Pull the latest remote `{{BASE_BRANCH}}` and base that worktree on it, unless the work is explicitly a hotfix. See Hotfixes below.
 3. Create a new branch there, using a prefix from the branch-naming rule. Do not use the default `cursor/` prefix.
 4. Check the task manager for a matching task, as the task manager rule describes. Skip that check when that rule says to. If a check is required and none matches, ask. The user provides a task, or you suggest adding one.
 
@@ -32,6 +32,19 @@ When a pull request for this worktree's branch is merged, suggest removing that 
 git fetch origin {{BASE_BRANCH}}
 git worktree add -b <prefix>/<short-slug> "{{WORKTREES_DIR}}/<prefix>-<short-slug>" origin/{{BASE_BRANCH}}
 ```
+
+### Hotfixes
+
+Only when the user explicitly calls the work a hotfix, base the worktree on `{{PRODUCTION_BRANCH}}` instead. A branch cut from `{{BASE_BRANCH}}` would carry unreleased work into production:
+
+```
+git fetch origin {{PRODUCTION_BRANCH}}
+git worktree add -b hotfix/<short-slug> "{{WORKTREES_DIR}}/hotfix-<short-slug>" origin/{{PRODUCTION_BRANCH}}
+```
+
+Do not decide that something is a hotfix because it looks urgent. If it might be one, ask before creating the worktree.
+
+### Link rules and move
 
 Link personal Cursor rules into that worktree before moving. From this checkout:
 

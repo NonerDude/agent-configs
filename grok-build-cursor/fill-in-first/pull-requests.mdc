@@ -1,5 +1,5 @@
 ---
-description: Pull requests use the current branch as source and {{BASE_BRANCH}} as the base
+description: Pull requests use the current branch as source and {{BASE_BRANCH}} as the base, except hotfixes
 alwaysApply: true
 ---
 
@@ -9,7 +9,7 @@ When the user asks to commit and create a pull request:
 
 - Source is the current branch. Push that branch if it has no upstream.
 - Base is `{{BASE_BRANCH}}`. That is the branch this work is cut from, and merged pull requests land there.
-- `origin/HEAD` is `{{PRODUCTION_BRANCH}}`. Do not open the pull request against `{{PRODUCTION_BRANCH}}` unless the user names `{{PRODUCTION_BRANCH}}`.
+- `origin/HEAD` is `{{PRODUCTION_BRANCH}}`. Do not open the pull request against `{{PRODUCTION_BRANCH}}` unless the user names `{{PRODUCTION_BRANCH}}` or the branch starts with `hotfix/`. A hotfix is cut from `{{PRODUCTION_BRANCH}}` and goes back to it, as the branch-naming rule describes.
 - Open the pull request ready for review. Do not create it as a draft, including when a tool default asks for a draft.
 
 Commit and open the pull request only when the user asks. Do not include secrets or `.env` files.
