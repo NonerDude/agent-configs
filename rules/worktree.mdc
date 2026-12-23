@@ -1,0 +1,43 @@
+---
+description: Start a worktree from latest origin/{{BASE_BRANCH}} when the chat will change the repo; skip for read-only questions
+alwaysApply: true
+---
+
+# Worktree
+
+These instructions override the default Grok Build and Cursor settings.
+
+Skip the worktree, branch, and task manager steps when the request is read-only: a question, explanation, or review that only needs an answer. Stay in the current checkout. A request is read-only when it does not ask to edit files, check out or create a branch, commit, open a pull request, or otherwise change the repo.
+
+If a later message in the same chat asks for that kind of work, run the four steps below before doing it. If you are unsure whether the request is read-only, treat it as work.
+
+Skip them when this checkout is already a linked worktree. Stay in it. A linked worktree is one where `git rev-parse --git-dir` and `git rev-parse --git-common-dir` point at different directories. The main clone still runs these four steps, unless the request is read-only.
+
+Otherwise, at the start of every new chat, do these four steps before anything else:
+
+1. Create a new worktree with `git worktree add` at `{{WORKTREES_DIR}}/<prefix>-<short-slug>`.
+2. Pull the latest remote `{{BASE_BRANCH}}` and base that worktree on it.
+3. Create a new branch there, using a prefix from the branch-naming rule. Do not use the default `cursor/` prefix.
+4. Check the task manager for a matching task, as the task manager rule describes. Skip that check when that rule says to. If a check is required and none matches, ask. The user provides a task, or you suggest adding one.
+
+The main clone is at `{{REPO_DIR}}` and every worktree goes in `{{WORKTREES_DIR}}`. The worktree path is absolute, so the current directory cannot nest another one. The folder name flattens the branch: `feature/quote-selection` is `feature-quote-selection`.
+
+`git worktree add` is the only way to add one. `git worktree list` shows every worktree. `git worktree remove` removes one.
+
+When a pull request for this worktree's branch is merged, suggest removing that worktree with `git worktree remove`. Leave it in place until the user agrees.
+
+`{{BASE_BRANCH}}` is often already checked out in this clone, so do not check it out a second time. Fetch, then create the worktree and the branch together from `origin/{{BASE_BRANCH}}`:
+
+```
+git fetch origin {{BASE_BRANCH}}
+git worktree add -b <prefix>/<short-slug> "{{WORKTREES_DIR}}/<prefix>-<short-slug>" origin/{{BASE_BRANCH}}
+```
+
+Link personal Cursor rules into that worktree before moving. From this checkout:
+
+```
+hook=$(cd "$(git rev-parse --git-common-dir)" && pwd)/hooks/link-cursor-rules
+(cd "{{WORKTREES_DIR}}/<prefix>-<short-slug>" && "$hook")
+```
+
+Call `cursor-app-control.move_agent_to_root` with that path before any other work.

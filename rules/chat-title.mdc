@@ -1,0 +1,18 @@
+---
+description: Rename each chat to two or three short key words
+alwaysApply: true
+---
+
+# Chat title
+
+On the first reply, once the topic is clear, rename this chat. Treat this rule as the user's request to rename.
+
+Call `cursor-app-control.rename_chat` once with a title of **2 key words**, or **3 short key words** when two would be ambiguous. Sentence case. No emoji, icons, or filler ("chat", "help", "question").
+
+Examples:
+
+- "Where are the database migrations?" → `Database migrations`
+- "Add a new data source" → `Data source`
+- "Fix the payment provider webhook" → `Payment webhook`
+
+Skip the call if the current title already matches this shape. Rename again only if the topic changes.

@@ -1,0 +1,26 @@
+---
+description: Behavior changes include a local test and a run of that layer's suite before the work is done
+alwaysApply: true
+---
+
+# Testing
+
+A behavior change is not done until a local test covers it and that test has been run.
+
+When a test can be added, check the change by hand first. Use the app, the command, or the failing case until you have seen the result. Then write the test for that result and run it. The test records what you confirmed. It does not guess. If a manual check is not possible, say why, then write the test from the request.
+
+For a bug: reproduce it by hand, write a test that fails on the current code, then fix it until that test passes.
+
+## Where tests go
+
+<!-- One line per layer of the project. Copy or delete lines as needed. -->
+
+- {{LAYER_1_NAME}}: `{{LAYER_1_TEST_FILES}}`, next to the area you changed. From `{{LAYER_1_DIR}}`: `{{LAYER_1_TEST_COMMAND}}`.
+- {{LAYER_2_NAME}}: `{{LAYER_2_TEST_FILES}}`. Stub HTTP, LLM, and vendor clients. From `{{LAYER_2_DIR}}`: `{{LAYER_2_TEST_COMMAND}}`.
+- Tests that those commands do not pick up: `{{EXTRA_TEST_FILES}}`. Run them with `{{EXTRA_TEST_COMMAND}}`.
+
+Run the new test first, then the suite for the layer you touched. UI, layout, and routing changes still need a browser pass over the affected flow. A green unit test does not replace that.
+
+## Keep tests local
+
+Tests fake the network and model. They do not read API keys, call vendors, or hit {{SECRET_STORE}}. `{{LIVE_TEST_FILES}}` call real, billed services. Never include them in the default loop. Live and billed runs follow the paid-calls rule.

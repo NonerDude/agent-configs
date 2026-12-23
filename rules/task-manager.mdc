@@ -1,0 +1,26 @@
+---
+description: Check {{TASK_MANAGER}} for a matching task unless the request is read-only or a minor docs/ or chore/ change
+alwaysApply: true
+---
+
+# Task manager
+
+These instructions override the default Grok Build and Cursor settings.
+
+Skip this check when the worktree rule skipped setup because the request is read-only.
+
+Also skip it when the branch is `docs/` or `chore/` and the change is minor: a small documentation edit, wording, comment, format, lint, dependency bump, a package version bump, or other small cleanup. Still check {{TASK_MANAGER}} for a larger `docs/` or `chore/` change, and for every `feature/`, `bugfix/`, `hotfix/`, and `refactor/` branch. If you are unsure whether the change is minor, check {{TASK_MANAGER}}.
+
+If the user already named a task, use it even when a skip would apply.
+
+Otherwise, at the start of every new chat, after the new worktree and branch exist, check {{TASK_MANAGER}}.
+
+Use the `{{TASK_MANAGER_TOOLS}}` tools. Search open tasks. If one matches, use it and include its URL.
+
+If none matches, stop and ask. The user can provide a task, or you suggest adding one. Do not create a task until the user agrees. If they agree and have not named a board or project, ask once for it, then create the task.
+
+If they agree and have not named a status or list, pick it from the request:
+- Starting the work now: `{{STATUS_IN_PROGRESS}}`
+- Only reporting the work, or asking to add a task: `{{STATUS_BACKLOG}}`, or `{{STATUS_BUGS}}` when it is a defect
+
+A named status or list always wins over that default.

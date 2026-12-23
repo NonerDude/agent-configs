@@ -1,0 +1,22 @@
+---
+description: Ask before any paid or quota-backed API, live model run, or hosted job, and warn what it spends
+alwaysApply: true
+---
+
+# Paid calls
+
+Stop and ask before any command, test, or job that spends money or a prepaid quota. The question is the warning: name the service, what will run, and that it costs money or quota. Wait for an explicit yes. Describing the goal is not permission to spend.
+
+Ask before:
+
+- Model calls: any hosted model provider, and live tests or any other run that loads a real model key.
+- Vendor and data APIs: any that bill per call or draw on a quota, such as search, maps, or data enrichment.
+- Hosted work that bills: cloud sandboxes, launching or replaying queued jobs, and deploys or function invokes that call those providers.
+
+One failed paid call stops there. Report the error and ask before a retry. Do not fan out a batch, crawl, or "just to see" loop.
+
+Local work needs no ask: the test suites with live tests excluded, tests that stub the network, lint, and typecheck. If a command might pick up a live test because a key is in the environment, exclude that file and say so.
+
+```
+This runs the live login test, which calls a paid model API and spends credits. Should I run it?
+```

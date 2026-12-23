@@ -1,0 +1,31 @@
+---
+description: Local app sign-in for agents testing the dev server
+alwaysApply: true
+---
+
+# Local login
+
+Use this only to sign into the dev app when the user wants a browser check. Never commit it, never put it in a pull request, and never repeat the password or the TOTP secret in chat.
+
+- Email: `{{DEV_LOGIN_EMAIL}}`
+- Password: `{{DEV_LOGIN_PASSWORD}}`
+- TOTP secret: `{{DEV_LOGIN_TOTP_SECRET}}`
+
+The app requires a 6-digit authenticator code after the password once a factor is enrolled. {{AUTH_PROVIDER}} shows the base32 TOTP secret only while enrolling ({{TOTP_ENROLL_LOCATION}}) and will not show it again. A 6-digit code expires in 30 seconds, so it cannot be stored.
+
+When the user pastes that base32 secret, save it on the `TOTP secret` line above. Then generate the current code and enter it on the verification screen:
+
+```
+python3 -c '
+import hmac, hashlib, struct, time, base64, sys
+s = sys.argv[1].strip().upper()
+k = base64.b32decode(s + ("=" * ((-len(s)) % 8)))
+c = int(time.time()) // 30
+d = hmac.new(k, struct.pack(">Q", c), hashlib.sha1).digest()
+o = d[-1] & 15
+n = (struct.unpack(">I", d[o:o+4])[0] & 0x7fffffff) % 1000000
+print("%06d" % n)
+' "SECRET"
+```
+
+This secret works only after this enrollment is verified and enabled. If a generated code is rejected, the enrollment was cancelled and the secret must be replaced.
