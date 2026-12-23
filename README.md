@@ -8,14 +8,21 @@ My configs for LLM code editors, one folder per editor.
 
 ## Grok Build / Cursor
 
-Rules are in `grok-build-cursor/rules/`.
+### Ready to use
 
-Some fit every project as they are. In the rest, anything that depends on the project is a `{{PLACEHOLDER}}`. Fill it in after copying the rule into a project, not here.
+In `grok-build-cursor/ready-to-use/`. These fit any project as they are.
+
+| Rule | What |
+|---|---|
+| `chat-title.mdc` | Renames each chat to two or three key words |
+| `paid-calls.mdc` | Asks before anything that spends money or quota |
+
+### Fill in first
+
+In `grok-build-cursor/fill-in-first/`. Anything that depends on the project is a `{{PLACEHOLDER}}`. Fill it in after copying the rule into a project, not here.
 
 | Rule | What | To fill in |
 |---|---|---|
-| `chat-title.mdc` | Renames each chat to two or three key words | Nothing |
-| `paid-calls.mdc` | Asks before anything that spends money or quota | Nothing |
 | `pull-requests.mdc` | Pull request source, base and ready-for-review defaults | Branches |
 | `branch-naming.mdc` | Branch prefixes instead of `cursor/` | Branches |
 | `worktree.mdc` | New worktree for every chat that changes the repo | Branches, folders |
@@ -25,8 +32,8 @@ Some fit every project as they are. In the rest, anything that depends on the pr
 
 ### Use
 
-1. Copy the rules you want from `grok-build-cursor/rules/` into the project's `.cursor/rules/`.
-2. Replace the placeholders. This lists the ones that are left:
+1. Copy the rules you want from either folder into the project's `.cursor/rules/`.
+2. For rules from `fill-in-first/`, replace the placeholders. This lists the ones that are left:
 
    ```bash
    grep -rnE '\{\{[A-Z0-9_]+\}\}' .cursor/rules
