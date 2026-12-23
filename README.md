@@ -1,6 +1,14 @@
 # agent-configs
 
-My rules for LLM code editors (Cursor, Grok Build).
+My configs for LLM code editors, one folder per editor.
+
+| Folder | For |
+|---|---|
+| [`grok-build-cursor/`](grok-build-cursor) | Grok Build and Cursor |
+
+## Grok Build / Cursor
+
+Rules are in `grok-build-cursor/rules/`.
 
 Some fit every project as they are. In the rest, anything that depends on the project is a `{{PLACEHOLDER}}`. Fill it in after copying the rule into a project, not here.
 
@@ -15,9 +23,9 @@ Some fit every project as they are. In the rest, anything that depends on the pr
 | `testing.mdc` | A behavior change needs a test that has been run | Test files and commands |
 | `local-login.mdc` | Signs in to the local dev app | Login, auth provider |
 
-## Use
+### Use
 
-1. Copy the rules you want into the project's `.cursor/rules/`.
+1. Copy the rules you want from `grok-build-cursor/rules/` into the project's `.cursor/rules/`.
 2. Replace the placeholders. This lists the ones that are left:
 
    ```bash
@@ -26,7 +34,7 @@ Some fit every project as they are. In the rest, anything that depends on the pr
 
 3. Delete lines that don't apply to the project.
 
-## Shared placeholders
+### Shared placeholders
 
 | Placeholder | Meaning | Example |
 |---|---|---|
@@ -36,7 +44,7 @@ Some fit every project as they are. In the rest, anything that depends on the pr
 | `{{REPO_DIR}}` | Main clone | `$HOME/Projects/my-app/repo` |
 | `{{TASK_MANAGER}}` | Task manager's name | `Linear` |
 
-## Notes
+### Notes
 
 - `local-login.mdc` holds a password and a TOTP secret once filled in. Gitignore the filled-in copy, and never commit it here.
 - `worktree.mdc` runs a git hook named `link-cursor-rules`, which is not in this repo. Without that hook, delete that step.
